@@ -113,7 +113,7 @@ export function needsDiagnosis(p: JourneyProgress, today: DateKey): boolean {
 
 /**
  * Respuesta al diagnóstico:
- * - forgot: se mantiene todo; la interfaz propone cambiar ancla u hora.
+ * - forgot: se mantiene todo; si el usuario elige otra ancla, se cambia.
  * - hard: solo versión mínima hasta que el usuario la cumpla.
  * - unmotivated: el viaje se pausa, sin penalización.
  * Si la ausencia fue larga, además se retrocede una fase.
@@ -122,6 +122,7 @@ export function applyDiagnosis(
   p: JourneyProgress,
   reason: DiagnosisReason,
   today: DateKey,
+  newAnchor?: string,
 ): JourneyProgress {
   const missed = consecutiveMissed(p, today);
   let next: JourneyProgress = { ...p, lastDiagnosisOn: today };
@@ -130,6 +131,7 @@ export function applyDiagnosis(
 
   if (reason === 'hard') next = { ...next, minimumOnly: true };
   if (reason === 'unmotivated') next = { ...next, paused: true };
+  if (reason === 'forgot' && newAnchor) next = { ...next, anchor: newAnchor };
 
   if (missed >= RETREAT_AFTER_MISSED && next.phaseIndex > 0) {
     next = { ...next, phaseIndex: next.phaseIndex - 1, phaseStart: today, minimumOnly: false };

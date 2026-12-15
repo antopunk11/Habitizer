@@ -65,8 +65,8 @@ export function App() {
     update(advanceIfReady(journey, logDay(progress, today, status), today));
   };
 
-  const onDiagnosis = (reason: DiagnosisReason) => {
-    if (progress) update(applyDiagnosis(progress, reason, today));
+  const onDiagnosis = (reason: DiagnosisReason, newAnchor?: string) => {
+    if (progress) update(applyDiagnosis(progress, reason, today, newAnchor));
   };
 
   const onReview = (answer: ReviewAnswer, newAnchor?: string) => {
@@ -81,7 +81,7 @@ export function App() {
   } else if (progress.paused) {
     screen = <Paused onResume={() => update(resume(progress, today))} />;
   } else if (needsDiagnosis(progress, today)) {
-    screen = <Diagnosis onChoose={onDiagnosis} />;
+    screen = <Diagnosis journey={journey} progress={progress} onChoose={onDiagnosis} />;
   } else if (reviewDue(progress, today)) {
     screen = <Review journey={journey} progress={progress} today={today} onAnswer={onReview} />;
   } else {

@@ -15,13 +15,13 @@ no reinicia nada.
 
 Esqueleto inicial (v0.1):
 
-- Motor de fases: avance por criterio flexible, versión mínima, diagnóstico de fallo, pausa y retroceso tras ausencia larga (con tests).
+- Motor de fases: avance por criterio flexible, versión mínima, diagnóstico de fallo (con cambio de ancla), pausa y retroceso tras ausencia larga (con tests).
 - Primer viaje: «Energía por la mañana» (4 pasos).
 - Revisión semanal cada 7 días: resumen sin culpa y una pregunta (todo bien / acordarme → cambiar ancla / era demasiado → versión mínima).
 - Recordatorio diario: se añade a tu calendario (archivo `.ics`) a la hora que elijas y suena con la app cerrada. Sin servidor.
 - Pantallas: onboarding, «Hoy», diagnóstico, revisión semanal, pausa, viaje completado, ajustes (recordatorio, exportar/importar/borrar datos).
 
-Pendiente: cambio de ancla desde el diagnóstico de fallo, más viajes, vista de progreso.
+Pendiente: más viajes, vista de progreso.
 
 ## Desarrollo
 

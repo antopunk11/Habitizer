@@ -82,6 +82,17 @@ describe('fallos y retorno', () => {
     expect(needsDiagnosis(p, day(2))).toBe(false);
   });
 
+  it('"no me acordé" cambia la ancla si se elige otra y la mantiene si no', () => {
+    const changed = applyDiagnosis(fresh(), 'forgot', day(2), 'Apagar la alarma');
+    expect(changed.anchor).toBe('Apagar la alarma');
+    expect(applyDiagnosis(fresh(), 'forgot', day(2)).anchor).toBe('Servir el café');
+  });
+
+  it('otras respuestas ignoran la ancla nueva', () => {
+    const p = applyDiagnosis(fresh(), 'hard', day(2), 'Apagar la alarma');
+    expect(p.anchor).toBe('Servir el café');
+  });
+
   it('"me costó" deja solo la versión mínima', () => {
     const p = applyDiagnosis(fresh(), 'hard', day(2));
     expect(p.minimumOnly).toBe(true);

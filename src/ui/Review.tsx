@@ -3,6 +3,7 @@ import { addDays } from '../domain/dates';
 import { weekSummary } from '../domain/engine';
 import type { DateKey, Journey, JourneyProgress, ReviewAnswer } from '../domain/types';
 import { es } from '../i18n/es';
+import { AnchorPicker } from './AnchorPicker';
 
 interface Props {
   journey: Journey;
@@ -32,21 +33,12 @@ export function Review({ journey, progress, today, onAnswer }: Props) {
 
   if (choosingAnchor) {
     return (
-      <section class="screen">
-        <h1>{es.review.anchorTitle}</h1>
-        <div class="stack">
-          {journey.anchors
-            .filter((a) => a !== progress.anchor)
-            .map((a) => (
-              <button key={a} class="card choice" onClick={() => onAnswer('forgot', a)}>
-                {a}
-              </button>
-            ))}
-          <button class="link" onClick={() => onAnswer('forgot')}>
-            {es.review.anchorKeep}
-          </button>
-        </div>
-      </section>
+      <AnchorPicker
+        anchors={journey.anchors}
+        current={progress.anchor}
+        onPick={(a) => onAnswer('forgot', a)}
+        onKeep={() => onAnswer('forgot')}
+      />
     );
   }
 

@@ -1,7 +1,28 @@
-import type { DiagnosisReason } from '../domain/types';
+import { useState } from 'preact/hooks';
+import type { DiagnosisReason, Journey, JourneyProgress } from '../domain/types';
 import { es } from '../i18n/es';
+import { AnchorPicker } from './AnchorPicker';
 
-export function Diagnosis({ onChoose }: { onChoose: (r: DiagnosisReason) => void }) {
+interface DiagnosisProps {
+  journey: Journey;
+  progress: JourneyProgress;
+  onChoose: (reason: DiagnosisReason, newAnchor?: string) => void;
+}
+
+export function Diagnosis({ journey, progress, onChoose }: DiagnosisProps) {
+  const [choosingAnchor, setChoosingAnchor] = useState(false);
+
+  if (choosingAnchor) {
+    return (
+      <AnchorPicker
+        anchors={journey.anchors}
+        current={progress.anchor}
+        onPick={(a) => onChoose('forgot', a)}
+        onKeep={() => onChoose('forgot')}
+      />
+    );
+  }
+
   const options: { reason: DiagnosisReason; label: string; hint: string }[] = [
     { reason: 'forgot', label: es.diagnosis.forgot, hint: es.diagnosis.forgotHint },
     { reason: 'hard', label: es.diagnosis.hard, hint: es.diagnosis.hardHint },
@@ -13,7 +34,11 @@ export function Diagnosis({ onChoose }: { onChoose: (r: DiagnosisReason) => void
       <p class="muted">{es.diagnosis.help}</p>
       <div class="stack">
         {options.map((o) => (
-          <button key={o.reason} class="card choice" onClick={() => onChoose(o.reason)}>
+          <button
+            key={o.reason}
+            class="card choice"
+            onClick={() => (o.reason === 'forgot' ? setChoosingAnchor(true) : onChoose(o.reason))}
+          >
             <strong>{o.label}</strong>
             <span class="muted">{o.hint}</span>
           </button>

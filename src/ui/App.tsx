@@ -25,12 +25,14 @@ import { emptyState, loadState, saveState } from '../storage/store';
 import { Completed, Diagnosis, Paused } from './Screens';
 import { DataPanel } from './DataPanel';
 import { Onboarding } from './Onboarding';
+import { ProgressPanel } from './ProgressPanel';
 import { Review } from './Review';
 import { Today } from './Today';
 
 export function App() {
   const [state, setState] = useState<AppState>(loadState);
   const [showData, setShowData] = useState(false);
+  const [showProgress, setShowProgress] = useState(false);
   const [today, setToday] = useState(todayKey());
 
   // Si la app queda abierta pasada la medianoche, refresca el día al volver a ella.
@@ -123,11 +125,27 @@ export function App() {
     <main class="app">
       <header class="topbar">
         <span class="brand">{es.appName}</span>
-        <button class="link" onClick={() => setShowData(true)}>
-          {es.data.open}
-        </button>
+        <div class="actions">
+          {progress && journey && (
+            <button class="link" onClick={() => setShowProgress(true)}>
+              {es.progress.open}
+            </button>
+          )}
+          <button class="link" onClick={() => setShowData(true)}>
+            {es.data.open}
+          </button>
+        </div>
       </header>
       {screen}
+      {showProgress && progress && journey && (
+        <ProgressPanel
+          journey={journey}
+          progress={progress}
+          today={today}
+          completedJourneys={state.completedJourneys}
+          onClose={() => setShowProgress(false)}
+        />
+      )}
       {showData && (
         <DataPanel
           state={state}

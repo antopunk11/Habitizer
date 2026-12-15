@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { addDays } from '../domain/dates';
+import { addDays, weekdayIndex } from '../domain/dates';
 import { weekSummary } from '../domain/engine';
 import type { DateKey, Journey, JourneyProgress, ReviewAnswer } from '../domain/types';
 import { es } from '../i18n/es';
@@ -12,12 +12,8 @@ interface Props {
   onAnswer: (answer: ReviewAnswer, newAnchor?: string) => void;
 }
 
-/** Día de la semana (L..D) de una fecha AAAA-MM-DD, en hora local. */
-function dayLabel(key: DateKey): string {
-  const [y, m, d] = key.split('-').map(Number) as [number, number, number];
-  const dow = new Date(y, m - 1, d, 12).getDay(); // 0 = domingo
-  return es.review.dayLabels[(dow + 6) % 7] ?? '';
-}
+/** Letra del día de la semana (L..D) de una fecha. */
+const dayLabel = (key: DateKey): string => es.review.dayLabels[weekdayIndex(key)] ?? '';
 
 function message(counted: number): string {
   if (counted === 7) return es.review.full;

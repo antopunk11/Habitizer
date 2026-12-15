@@ -19,9 +19,10 @@ Esqueleto inicial (v0.1):
 - Dos viajes de 4 pasos cada uno: «Energía por la mañana» y «Cerrar el día». Uno activo a la vez; al completar uno se ofrece elegir otro.
 - Revisión semanal cada 7 días: resumen sin culpa y una pregunta (todo bien / acordarme → cambiar ancla / era demasiado → versión mínima).
 - Recordatorio diario: se añade a tu calendario (archivo `.ics`) a la hora que elijas y suena con la app cerrada. Sin servidor.
+- Vista de progreso: tu cadena, un calendario de las últimas 4 semanas y los días cumplidos esta semana y en total. Sin rachas de días consecutivos.
 - Pantallas: onboarding, «Hoy», diagnóstico, revisión semanal, pausa, viaje completado, ajustes (recordatorio, exportar/importar/borrar datos).
 
-Pendiente: vista de progreso y más viajes.
+Pendiente: más viajes.
 
 ## Desarrollo
 

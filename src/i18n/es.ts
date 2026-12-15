@@ -60,6 +60,22 @@ export const es = {
     dayLabels: ['L', 'M', 'X', 'J', 'V', 'S', 'D'],
   },
 
+  progress: {
+    open: 'Progreso',
+    title: 'Tu progreso',
+    chainTitle: 'Tu cadena',
+    locked: (n: number) => `Paso ${n} · por desbloquear`,
+    calendarTitle: 'Últimas semanas',
+    legendDone: 'Hecho',
+    legendMinimum: 'Versión mínima',
+    thisWeek: (n: number) => (n === 1 ? '1 día esta semana' : `${n} días esta semana`),
+    total: (n: number) => (n === 1 ? '1 día cumplido en total' : `${n} días cumplidos en total`),
+    empty: 'Aún no hay días registrados. El primero es el que más cuenta.',
+    completedTitle: 'Viajes completados',
+    dayState: { done: 'hecho', minimum: 'versión mínima', none: 'sin registrar', before: '', future: '' },
+    close: 'Cerrar',
+  },
+
   reminder: {
     title: 'Recordatorio diario',
     offer: '¿Quieres un recordatorio diario?',

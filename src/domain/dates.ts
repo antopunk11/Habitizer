@@ -24,3 +24,13 @@ export function addDays(key: DateKey, n: number): DateKey {
 export function diffDays(a: DateKey, b: DateKey): number {
   return Math.round((parse(b).getTime() - parse(a).getTime()) / 86_400_000);
 }
+
+/** Día de la semana con el lunes como 0 y el domingo como 6. */
+export function weekdayIndex(key: DateKey): number {
+  return (parse(key).getDay() + 6) % 7;
+}
+
+/** Día del mes (1-31). */
+export function dayOfMonth(key: DateKey): number {
+  return parse(key).getDate();
+}

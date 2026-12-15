@@ -58,6 +58,26 @@ p { margin: 0; }
 .week .dot { width: 100%; max-width: 2.2rem; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--line); }
 .week .dot.on { background: var(--accent); border-color: var(--accent); }
 .tag { margin-left: 0.5rem; font-size: 0.75rem; font-weight: 600; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0.05rem 0.5rem; }
+h3 { margin: 0.4rem 0 0; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.topbar .actions { display: flex; gap: 0.25rem; }
+.chain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+.step { display: flex; gap: 0.6rem; align-items: baseline; }
+.step .mark { width: 1.2rem; text-align: center; color: var(--accent); }
+.step.current { font-weight: 600; }
+.step.locked { color: var(--muted); }
+.cal { display: flex; flex-direction: column; gap: 0.3rem; }
+.cal-head, .cal-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.3rem; }
+.cal-head span { text-align: center; font-size: 0.75rem; color: var(--muted); }
+.cell { aspect-ratio: 1; display: grid; place-items: center; font-size: 0.8rem; border-radius: 8px; border: 1px solid var(--line); color: var(--muted); }
+.cell.done { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+.cell.minimum { background: color-mix(in srgb, var(--accent) 30%, transparent); border-color: var(--accent); color: var(--text); }
+.cell.before { border-color: transparent; }
+.cell.future { border-style: dashed; opacity: 0.55; }
+.cell.today { outline: 2px solid var(--text); outline-offset: 1px; }
+.legend { display: flex; align-items: center; gap: 0.4rem; }
+.swatch { display: inline-block; width: 0.9rem; height: 0.9rem; border-radius: 4px; border: 1px solid var(--accent); }
+.swatch.done { background: var(--accent); }
+.swatch.minimum { background: color-mix(in srgb, var(--accent) 30%, transparent); margin-left: 0.6rem; }
 .offer { padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
 .field { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 input[type='time'] { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.6rem 0.8rem; min-height: 48px; }

@@ -8,6 +8,7 @@ export const es = {
     anchorTitle: '¿Qué haces cada mañana sin falta?',
     anchorHelp: 'Tu nuevo hábito irá justo después. Así no dependes de acordarte.',
     start: 'Empezar',
+    completedTag: 'Completado',
     back: 'Atrás',
     firstWin: 'Hazlo ahora, una vez, para empezar con una victoria.',
   },
@@ -68,6 +69,8 @@ export const es = {
     later: 'Ahora no',
     created: (t: string) => `Recordatorio creado a las ${t}.`,
     changeNote: 'Si cambias la hora, borra antes el evento anterior de tu calendario.',
+    existing: (t: string) =>
+      `Ya tienes uno a las ${t}. Si añades otro, borra antes el anterior de tu calendario.`,
     eventTitle: 'Habitizer: tu hábito de hoy',
     eventDescription: 'Abre Habitizer y haz el paso de hoy.',
   },
@@ -80,8 +83,7 @@ export const es = {
 
   completed: {
     title: 'Viaje completado',
-    body: 'Ya tienes la cadena entera. Si quieres, sigue haciéndola cada mañana: ya es tuya.',
-    restart: 'Empezar de nuevo',
+    next: 'Elegir otro viaje',
   },
 
   data: {

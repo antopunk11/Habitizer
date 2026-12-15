@@ -22,6 +22,12 @@ describe('parseState', () => {
     expect(s.progress?.startedOn).toBe('2026-12-15');
     expect(s.progress?.lastReviewOn).toBeNull();
     expect(s.settings).toEqual({ reminderTime: null, reminderOffered: false });
+    expect(s.completedJourneys).toEqual([]);
+  });
+
+  it('conserva los viajes completados', () => {
+    const raw = JSON.stringify({ version: 1, progress: null, completedJourneys: ['energia-manana'] });
+    expect(parseState(raw).completedJourneys).toEqual(['energia-manana']);
   });
 
   it('conserva los ajustes guardados', () => {

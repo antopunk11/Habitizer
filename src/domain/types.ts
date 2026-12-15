@@ -28,6 +28,10 @@ export interface Journey {
   summary: string;
   /** Anclas sugeridas para la primera fase ("Después de…"). */
   anchors: string[];
+  /** Hora (HH:MM) sugerida para el recordatorio diario de este viaje. */
+  suggestedTime: string;
+  /** Mensaje al completar el viaje. */
+  completionMessage: string;
   phases: Phase[];
 }
 
@@ -65,6 +69,8 @@ export interface AppState {
   version: 1;
   progress: JourneyProgress | null;
   settings: Settings;
+  /** Viajes ya completados (para marcarlos al elegir el siguiente). */
+  completedJourneys: string[];
 }
 
 export type DiagnosisReason = 'forgot' | 'hard' | 'unmotivated';

@@ -57,6 +57,7 @@ p { margin: 0; }
 .week .day { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; font-size: 0.75rem; color: var(--muted); }
 .week .dot { width: 100%; max-width: 2.2rem; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--line); }
 .week .dot.on { background: var(--accent); border-color: var(--accent); }
+.tag { margin-left: 0.5rem; font-size: 0.75rem; font-weight: 600; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0.05rem 0.5rem; }
 .offer { padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
 .field { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 input[type='time'] { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.6rem 0.8rem; min-height: 48px; }

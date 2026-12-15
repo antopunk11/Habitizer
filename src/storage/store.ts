@@ -8,6 +8,7 @@ export const emptyState = (): AppState => ({
   version: 1,
   progress: null,
   settings: defaultSettings(),
+  completedJourneys: [],
 });
 
 /**
@@ -49,6 +50,7 @@ export function parseState(raw: string): AppState {
     version: 1,
     progress: p ? normalizeProgress(p) : null,
     settings: { ...defaultSettings(), ...data.settings },
+    completedJourneys: Array.isArray(data.completedJourneys) ? data.completedJourneys : [],
   };
 }
 

@@ -4,10 +4,11 @@ import type { Journey } from '../domain/types';
 import { es } from '../i18n/es';
 
 interface Props {
+  completed: string[];
   onStart: (journey: Journey, anchor: string) => void;
 }
 
-export function Onboarding({ onStart }: Props) {
+export function Onboarding({ completed, onStart }: Props) {
   const [journey, setJourney] = useState<Journey | null>(null);
   const [anchor, setAnchor] = useState<string | null>(null);
 
@@ -19,7 +20,12 @@ export function Onboarding({ onStart }: Props) {
         <div class="stack">
           {journeys.map((j) => (
             <button class="card choice" key={j.id} onClick={() => setJourney(j)}>
-              <strong>{j.title}</strong>
+              <strong>
+                {j.title}
+                {completed.includes(j.id) && (
+                  <span class="tag">{es.onboarding.completedTag}</span>
+                )}
+              </strong>
               <span class="muted">{j.summary}</span>
             </button>
           ))}

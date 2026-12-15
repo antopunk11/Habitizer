@@ -9,6 +9,9 @@ export const energiaManana: Journey = {
   id: 'energia-manana',
   title: 'Energía por la mañana',
   summary: 'Tres gestos de menos de un minuto, uno cada vez, para arrancar el día con calma.',
+  suggestedTime: '07:30',
+  completionMessage:
+    'Ya tienes la cadena entera. Si quieres, sigue haciéndola cada mañana: ya es tuya.',
   anchors: ['Apagar la alarma', 'Levantarme de la cama', 'Servir el café'],
   phases: [
     {

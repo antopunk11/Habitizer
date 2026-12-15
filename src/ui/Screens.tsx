@@ -60,13 +60,13 @@ export function Paused({ onResume }: { onResume: () => void }) {
   );
 }
 
-export function Completed({ onRestart }: { onRestart: () => void }) {
+export function Completed({ journey, onNext }: { journey: Journey; onNext: () => void }) {
   return (
     <section class="screen">
       <h1>{es.completed.title}</h1>
-      <p class="muted">{es.completed.body}</p>
-      <button class="secondary" onClick={onRestart}>
-        {es.completed.restart}
+      <p class="muted">{journey.completionMessage}</p>
+      <button class="primary big" onClick={onNext}>
+        {es.completed.next}
       </button>
     </section>
   );

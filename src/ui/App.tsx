@@ -58,7 +58,27 @@ export function App() {
     updateSettings({ reminderTime: time, reminderOffered: true });
   };
 
-  const onStart = (j: Journey, anchor: string) => update(startJourney(j, anchor, today));
+  const onStart = (j: Journey, anchor: string) => {
+    // Con un recordatorio ya creado a otra hora, se vuelve a ofrecer tras la primera victoria
+    // del viaje nuevo (cada viaje tiene su hora natural: mañana, noche…).
+    const reminderOffered =
+      state.settings.reminderTime !== null && state.settings.reminderTime !== j.suggestedTime
+        ? false
+        : state.settings.reminderOffered;
+    commit({
+      ...state,
+      progress: startJourney(j, anchor, today),
+      settings: { ...state.settings, reminderOffered },
+    });
+  };
+
+  const onNextJourney = () => {
+    if (!progress) return;
+    const done = state.completedJourneys.includes(progress.journeyId)
+      ? state.completedJourneys
+      : [...state.completedJourneys, progress.journeyId];
+    commit({ ...state, progress: null, completedJourneys: done });
+  };
 
   const onLog = (status: LogStatus) => {
     if (!progress || !journey) return;
@@ -75,9 +95,9 @@ export function App() {
 
   let screen;
   if (!progress || !journey) {
-    screen = <Onboarding onStart={onStart} />;
+    screen = <Onboarding completed={state.completedJourneys} onStart={onStart} />;
   } else if (progress.completed) {
-    screen = <Completed onRestart={() => update(null)} />;
+    screen = <Completed journey={journey} onNext={onNextJourney} />;
   } else if (progress.paused) {
     screen = <Paused onResume={() => update(resume(progress, today))} />;
   } else if (needsDiagnosis(progress, today)) {
@@ -92,6 +112,7 @@ export function App() {
         today={today}
         onLog={onLog}
         offerReminder={!state.settings.reminderOffered}
+        existingReminder={state.settings.reminderTime}
         onCreateReminder={onCreateReminder}
         onDismissReminder={() => updateSettings({ reminderOffered: true })}
       />
@@ -110,6 +131,7 @@ export function App() {
       {showData && (
         <DataPanel
           state={state}
+          suggestedTime={journey?.suggestedTime ?? '07:30'}
           onImport={commit}
           onCreateReminder={onCreateReminder}
           onReset={() => commit(emptyState())}

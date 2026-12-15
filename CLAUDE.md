@@ -19,6 +19,9 @@ Antes de dar un cambio por bueno: `npm run typecheck && npm test && npm run buil
   No llames a `new Date()` dentro del motor: el día se inyecta (así es testeable).
 - `src/domain/journeys/` — el **contenido** de los viajes, como datos. Añadir un viaje = añadir un archivo
   aquí y registrarlo en `index.ts`. El motor no debe saber nada de un viaje concreto.
+  `journeys.test.ts` valida automáticamente todo viaje registrado (datos obligatorios, fases coherentes y
+  que se puede completar con uso perfecto y solo con versión mínima): al añadir uno, esos tests ya lo cubren.
+  Los textos «por qué funciona» deben ser honestos y sin cifras que no se puedan respaldar.
 - `src/storage/` — persistencia (hoy `localStorage`) detrás de `loadState/saveState`. Para pasar a
   IndexedDB o sincronización solo debería cambiar este módulo.
 - `src/ui/` — componentes Preact. Sin lógica de negocio.

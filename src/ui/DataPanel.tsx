@@ -6,13 +6,14 @@ import { ReminderForm } from './ReminderForm';
 
 interface Props {
   state: AppState;
+  suggestedTime: string;
   onImport: (state: AppState) => void;
   onCreateReminder: (time: string) => void;
   onReset: () => void;
   onClose: () => void;
 }
 
-export function DataPanel({ state, onImport, onCreateReminder, onReset, onClose }: Props) {
+export function DataPanel({ state, suggestedTime, onImport, onCreateReminder, onReset, onClose }: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState(false);
 
@@ -48,7 +49,7 @@ export function DataPanel({ state, onImport, onCreateReminder, onReset, onClose 
           </p>
         )}
         <ReminderForm
-          initialTime={state.settings.reminderTime ?? '07:30'}
+          initialTime={state.settings.reminderTime ?? suggestedTime}
           onCreate={onCreateReminder}
         />
         <h2>{es.data.title}</h2>

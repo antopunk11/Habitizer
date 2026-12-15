@@ -11,6 +11,8 @@ interface Props {
   onLog: (status: LogStatus) => void;
   /** Ofrecer el recordatorio diario (solo tras la primera victoria). */
   offerReminder: boolean;
+  /** Hora del recordatorio ya creado, si existe. */
+  existingReminder: string | null;
   onCreateReminder: (time: string) => void;
   onDismissReminder: () => void;
 }
@@ -22,6 +24,7 @@ export function Today({
   today,
   onLog,
   offerReminder,
+  existingReminder,
   onCreateReminder,
   onDismissReminder,
 }: Props) {
@@ -81,9 +84,11 @@ export function Today({
       {offerReminder && status && status !== 'skipped' && (
         <div class="card offer">
           <strong>{es.reminder.offer}</strong>
-          <p class="muted small">{es.reminder.help}</p>
+          <p class="muted small">
+            {existingReminder ? es.reminder.existing(existingReminder) : es.reminder.help}
+          </p>
           <ReminderForm
-            initialTime="07:30"
+            initialTime={journey.suggestedTime}
             onCreate={onCreateReminder}
             onDismiss={onDismissReminder}
           />

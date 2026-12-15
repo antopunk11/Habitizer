@@ -47,6 +47,10 @@ export interface JourneyProgress {
   completed: boolean;
   /** Último día en que se mostró el diagnóstico de fallo. */
   lastDiagnosisOn: DateKey | null;
+  /** Día en que empezó el viaje (no cambia). */
+  startedOn: DateKey;
+  /** Última revisión semanal (o diagnóstico que la sustituyó). */
+  lastReviewOn: DateKey | null;
 }
 
 export interface AppState {
@@ -55,3 +59,13 @@ export interface AppState {
 }
 
 export type DiagnosisReason = 'forgot' | 'hard' | 'unmotivated';
+
+/** Respuesta a "¿qué tal la semana?" en la revisión semanal. */
+export type ReviewAnswer = 'fine' | 'forgot' | 'hard';
+
+export interface WeekSummary {
+  /** Un valor por día, del más antiguo al más reciente (7 días terminados ayer). */
+  days: boolean[];
+  /** Días cumplidos (hecho o versión mínima). */
+  counted: number;
+}

@@ -39,6 +39,26 @@ export const es = {
     unmotivatedHint: 'Pausamos el viaje, sin penalización.',
   },
 
+  review: {
+    title: 'Revisión de la semana',
+    summary: (n: number) => `${n} de 7 días`,
+    full: 'Semana completa.',
+    good: 'Buen ritmo.',
+    some: 'Cada día cuenta, también con la versión mínima.',
+    few: 'Una semana difícil también es información útil.',
+    question: '¿Qué te costó más?',
+    fine: 'Nada, va bien',
+    fineHint: 'Seguimos igual.',
+    forgot: 'Acordarme',
+    forgotHint: 'Probamos otra ancla.',
+    hard: 'Era demasiado',
+    hardHint: 'Lo dejamos en la versión mínima.',
+    anchorTitle: '¿Después de qué lo harás ahora?',
+    anchorKeep: 'Mantener la actual',
+    chainStart: 'Tu cadena empieza después de',
+    dayLabels: ['L', 'M', 'X', 'J', 'V', 'S', 'D'],
+  },
+
   paused: {
     title: 'Viaje en pausa',
     body: 'Tu progreso está guardado. Retómalo cuando quieras.',

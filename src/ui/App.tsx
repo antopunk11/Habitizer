@@ -3,9 +3,11 @@ import { todayKey } from '../domain/dates';
 import {
   advanceIfReady,
   applyDiagnosis,
+  applyReview,
   logDay,
   needsDiagnosis,
   resume,
+  reviewDue,
   startJourney,
 } from '../domain/engine';
 import { getJourney } from '../domain/journeys';
@@ -15,12 +17,14 @@ import type {
   Journey,
   JourneyProgress,
   LogStatus,
+  ReviewAnswer,
 } from '../domain/types';
 import { es } from '../i18n/es';
 import { emptyState, loadState, saveState } from '../storage/store';
 import { Completed, Diagnosis, Paused } from './Screens';
 import { DataPanel } from './DataPanel';
 import { Onboarding } from './Onboarding';
+import { Review } from './Review';
 import { Today } from './Today';
 
 export function App() {
@@ -57,6 +61,10 @@ export function App() {
     if (progress) update(applyDiagnosis(progress, reason, today));
   };
 
+  const onReview = (answer: ReviewAnswer, newAnchor?: string) => {
+    if (progress) update(applyReview(progress, answer, today, newAnchor));
+  };
+
   let screen;
   if (!progress || !journey) {
     screen = <Onboarding onStart={onStart} />;
@@ -66,6 +74,8 @@ export function App() {
     screen = <Paused onResume={() => update(resume(progress, today))} />;
   } else if (needsDiagnosis(progress, today)) {
     screen = <Diagnosis onChoose={onDiagnosis} />;
+  } else if (reviewDue(progress, today)) {
+    screen = <Review journey={journey} progress={progress} today={today} onAnswer={onReview} />;
   } else {
     screen = <Today journey={journey} progress={progress} today={today} onLog={onLog} />;
   }

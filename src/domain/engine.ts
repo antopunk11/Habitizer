@@ -6,12 +6,17 @@ import type {
   JourneyProgress,
   LogStatus,
   Phase,
+  ReviewAnswer,
+  WeekSummary,
 } from './types';
 
 /** Días seguidos sin registro que activan el diagnóstico de fallo. */
 export const DIAGNOSIS_AFTER_MISSED = 2;
 /** Días seguidos sin registro tras los que se retrocede una fase al volver. */
 export const RETREAT_AFTER_MISSED = 4;
+
+/** Cada cuántos días toca la revisión semanal. */
+export const REVIEW_EVERY_DAYS = 7;
 
 const isCounted = (s: LogStatus | undefined) => s === 'done' || s === 'minimum';
 
@@ -27,6 +32,8 @@ export function startJourney(journey: Journey, anchor: string, today: DateKey): 
     paused: false,
     completed: false,
     lastDiagnosisOn: null,
+    startedOn: today,
+    lastReviewOn: null,
   };
 }
 
@@ -118,6 +125,8 @@ export function applyDiagnosis(
 ): JourneyProgress {
   const missed = consecutiveMissed(p, today);
   let next: JourneyProgress = { ...p, lastDiagnosisOn: today };
+  // Si la revisión semanal tocaba, el diagnóstico la sustituye: no se encadenan dos preguntas.
+  if (reviewDue(p, today)) next = { ...next, lastReviewOn: today };
 
   if (reason === 'hard') next = { ...next, minimumOnly: true };
   if (reason === 'unmotivated') next = { ...next, paused: true };
@@ -135,4 +144,38 @@ export function resume(p: JourneyProgress, today: DateKey): JourneyProgress {
 
 export function todayStatus(p: JourneyProgress, today: DateKey): LogStatus | undefined {
   return p.logs[today];
+}
+
+/** ¿Toca la revisión semanal? Una vez cada 7 días desde el inicio o la última revisión. */
+export function reviewDue(p: JourneyProgress, today: DateKey): boolean {
+  if (p.completed || p.paused) return false;
+  const base = p.lastReviewOn ?? p.startedOn;
+  return diffDays(base, today) >= REVIEW_EVERY_DAYS;
+}
+
+/** Los 7 días anteriores a hoy: cuáles se cumplieron (hecho o versión mínima). */
+export function weekSummary(p: JourneyProgress, today: DateKey): WeekSummary {
+  const days: boolean[] = [];
+  for (let i = REVIEW_EVERY_DAYS; i >= 1; i--) {
+    days.push(isCounted(p.logs[addDays(today, -i)]));
+  }
+  return { days, counted: days.filter(Boolean).length };
+}
+
+/**
+ * Respuesta a la revisión semanal:
+ * - fine: no cambia nada.
+ * - hard: se deja solo la versión mínima hasta que la cumpla.
+ * - forgot: se cambia la ancla de la cadena (si se elige una nueva).
+ */
+export function applyReview(
+  p: JourneyProgress,
+  answer: ReviewAnswer,
+  today: DateKey,
+  newAnchor?: string,
+): JourneyProgress {
+  let next: JourneyProgress = { ...p, lastReviewOn: today };
+  if (answer === 'hard') next = { ...next, minimumOnly: true };
+  if (answer === 'forgot' && newAnchor) next = { ...next, anchor: newAnchor };
+  return next;
 }

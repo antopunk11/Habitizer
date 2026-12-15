@@ -25,6 +25,11 @@ export function Today({ journey, progress, today, onLog }: Props) {
       <p class="muted">
         {es.today.after} {anchorFor(journey, progress).toLowerCase()}
       </p>
+      {progress.phaseIndex > 0 && (
+        <p class="muted small">
+          {es.review.chainStart} {progress.anchor.toLowerCase()}
+        </p>
+      )}
       <h1>{progress.minimumOnly ? phase.minimum : phase.habit}</h1>
       {progress.minimumOnly && <p class="muted">{es.today.minimumOnlyNote}</p>}
 

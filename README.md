@@ -17,9 +17,10 @@ Esqueleto inicial (v0.1):
 
 - Motor de fases: avance por criterio flexible, versión mínima, diagnóstico de fallo, pausa y retroceso tras ausencia larga (con tests).
 - Primer viaje: «Energía por la mañana» (4 pasos).
-- Pantallas: onboarding, «Hoy», diagnóstico, pausa, viaje completado, exportar/importar/borrar datos.
+- Revisión semanal cada 7 días: resumen sin culpa y una pregunta (todo bien / acordarme → cambiar ancla / era demasiado → versión mínima).
+- Pantallas: onboarding, «Hoy», diagnóstico, revisión semanal, pausa, viaje completado, exportar/importar/borrar datos.
 
-Pendiente: notificaciones, revisión semanal, ajuste de ancla/hora, más viajes.
+Pendiente: notificaciones, cambio de ancla desde el diagnóstico de fallo, más viajes, vista de progreso.
 
 ## Desarrollo
 

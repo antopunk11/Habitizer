@@ -3,6 +3,9 @@ import { addDays } from './dates';
 import {
   advanceIfReady,
   applyDiagnosis,
+  applyReview,
+  reviewDue,
+  weekSummary,
   canAdvance,
   consecutiveMissed,
   logDay,
@@ -104,5 +107,58 @@ describe('fallos y retorno', () => {
     let p = fresh();
     p = logDay(p, day(1), 'done');
     expect(consecutiveMissed(p, day(3))).toBe(1);
+  });
+});
+
+describe('revisión semanal', () => {
+  it('no toca antes de 7 días y toca al séptimo', () => {
+    const p = fresh();
+    expect(reviewDue(p, day(6))).toBe(false);
+    expect(reviewDue(p, day(7))).toBe(true);
+  });
+
+  it('tras revisar, la siguiente toca 7 días después', () => {
+    const p = applyReview(fresh(), 'fine', day(7));
+    expect(reviewDue(p, day(7))).toBe(false);
+    expect(reviewDue(p, day(13))).toBe(false);
+    expect(reviewDue(p, day(14))).toBe(true);
+  });
+
+  it('el resumen cuenta hecho y versión mínima, no los días saltados', () => {
+    let p = fresh();
+    p = logDay(p, day(0), 'done');
+    p = logDay(p, day(1), 'minimum');
+    p = logDay(p, day(2), 'skipped');
+    p = logDay(p, day(4), 'done');
+    const s = weekSummary(p, day(7));
+    expect(s.counted).toBe(3);
+    expect(s.days).toEqual([true, true, false, false, true, false, false]);
+  });
+
+  it('"era demasiado" deja solo la versión mínima', () => {
+    const p = applyReview(fresh(), 'hard', day(7));
+    expect(p.minimumOnly).toBe(true);
+  });
+
+  it('"me costó acordarme" cambia la ancla si se elige otra', () => {
+    const p = applyReview(fresh(), 'forgot', day(7), 'Apagar la alarma');
+    expect(p.anchor).toBe('Apagar la alarma');
+    expect(applyReview(fresh(), 'forgot', day(7)).anchor).toBe('Servir el café');
+  });
+
+  it('no toca con el viaje en pausa o completado', () => {
+    expect(reviewDue({ ...fresh(), paused: true }, day(9))).toBe(false);
+    expect(reviewDue({ ...fresh(), completed: true }, day(9))).toBe(false);
+  });
+
+  it('un diagnóstico el día que tocaba revisión la sustituye', () => {
+    const p = applyDiagnosis(fresh(), 'forgot', day(7));
+    expect(p.lastReviewOn).toBe(day(7));
+    expect(reviewDue(p, day(7))).toBe(false);
+  });
+
+  it('el diagnóstico no cuenta como revisión si no tocaba', () => {
+    const p = applyDiagnosis(fresh(), 'forgot', day(2));
+    expect(p.lastReviewOn).toBeNull();
   });
 });

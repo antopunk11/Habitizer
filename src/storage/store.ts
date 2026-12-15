@@ -1,4 +1,4 @@
-import type { AppState } from '../domain/types';
+import type { AppState, JourneyProgress } from '../domain/types';
 
 const KEY = 'habitizer:state';
 
@@ -39,5 +39,14 @@ export function parseState(raw: string): AppState {
   if (p !== null && (typeof p?.journeyId !== 'string' || typeof p.logs !== 'object')) {
     throw new Error('Archivo no válido');
   }
-  return data as AppState;
+  return { version: 1, progress: p ? normalizeProgress(p) : null };
+}
+
+/** Rellena campos añadidos después, para que los datos guardados con versiones anteriores sigan valiendo. */
+function normalizeProgress(p: JourneyProgress): JourneyProgress {
+  return {
+    ...p,
+    startedOn: p.startedOn ?? p.activeSince ?? p.phaseStart,
+    lastReviewOn: p.lastReviewOn ?? null,
+  };
 }

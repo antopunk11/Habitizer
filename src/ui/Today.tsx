@@ -1,6 +1,7 @@
 import { diffDays } from '../domain/dates';
 import { anchorFor, currentPhase, todayStatus } from '../domain/engine';
 import type { DateKey, Journey, JourneyProgress, LogStatus } from '../domain/types';
+import { ReminderForm } from './ReminderForm';
 import { es } from '../i18n/es';
 
 interface Props {
@@ -8,10 +9,22 @@ interface Props {
   progress: JourneyProgress;
   today: DateKey;
   onLog: (status: LogStatus) => void;
+  /** Ofrecer el recordatorio diario (solo tras la primera victoria). */
+  offerReminder: boolean;
+  onCreateReminder: (time: string) => void;
+  onDismissReminder: () => void;
 }
 
 /** Pantalla "Hoy": una sola acción, un solo toque. */
-export function Today({ journey, progress, today, onLog }: Props) {
+export function Today({
+  journey,
+  progress,
+  today,
+  onLog,
+  offerReminder,
+  onCreateReminder,
+  onDismissReminder,
+}: Props) {
   const phase = currentPhase(journey, progress);
   const status = todayStatus(progress, today);
   const dayInPhase = Math.max(1, diffDays(progress.phaseStart, today) + 1);
@@ -62,6 +75,18 @@ export function Today({ journey, progress, today, onLog }: Props) {
           <button class="link" onClick={() => onLog('skipped')}>
             {es.today.skip}
           </button>
+        </div>
+      )}
+
+      {offerReminder && status && status !== 'skipped' && (
+        <div class="card offer">
+          <strong>{es.reminder.offer}</strong>
+          <p class="muted small">{es.reminder.help}</p>
+          <ReminderForm
+            initialTime="07:30"
+            onCreate={onCreateReminder}
+            onDismiss={onDismissReminder}
+          />
         </div>
       )}
 

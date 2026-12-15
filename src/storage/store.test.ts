@@ -21,6 +21,16 @@ describe('parseState', () => {
     const s = parseState(old);
     expect(s.progress?.startedOn).toBe('2026-12-15');
     expect(s.progress?.lastReviewOn).toBeNull();
+    expect(s.settings).toEqual({ reminderTime: null, reminderOffered: false });
+  });
+
+  it('conserva los ajustes guardados', () => {
+    const raw = JSON.stringify({
+      version: 1,
+      progress: null,
+      settings: { reminderTime: '07:30', reminderOffered: true },
+    });
+    expect(parseState(raw).settings).toEqual({ reminderTime: '07:30', reminderOffered: true });
   });
 
   it('rechaza archivos que no son de Habitizer', () => {

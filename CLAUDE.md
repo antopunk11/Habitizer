@@ -27,6 +27,16 @@ Antes de dar un cambio por bueno: `npm run typecheck && npm test && npm run buil
 Guardar el estado **de forma síncrona** al cambiarlo (ver `commit` en `App.tsx`), nunca en un `useEffect`:
 si el usuario cierra la app justo tras pulsar «Hecho» no debe perderse el registro.
 
+## Recordatorios (decisión de diseño)
+
+Una web no puede programar notificaciones locales de forma fiable (la API de *notification triggers*
+se abandonó) y las push reales exigen un servidor. Por eso el MVP **no usa la API de notificaciones**:
+genera un evento de calendario diario repetido (`.ics`, `src/reminders/`) que suena con la app cerrada,
+sin backend y sin coste. Se ofrece tras la primera victoria y está siempre disponible en Ajustes.
+Limitaciones conocidas: el texto es genérico y no sabe si ya hiciste el hábito hoy.
+Si algún día se quieren push reales, será una fase aparte (Web Push + un worker gratuito) y requiere
+guardar suscripciones en un servidor: hay que decidirlo explícitamente por el principio «sin cuenta».
+
 ## Principios de producto (no negociables en el MVP)
 
 1. **Una sola cosa a la vez.** Una acción visible por pantalla; un hábito nuevo como mucho cada 3 días.
@@ -36,7 +46,7 @@ si el usuario cierra la app justo tras pulsar «Hecho» no debe perderse el regi
    y el viaje se ajusta en consecuencia.
 4. **Tono sobrio y racional.** Sin misticismo, sin promesas exageradas, sin culpa. Explicar el porqué
    en una o dos frases honestas. No afirmar cifras ni estudios que no se puedan respaldar.
-5. **Permisos tras la primera victoria**, no antes (notificaciones).
+5. **Pedir cosas tras la primera victoria**, no antes (p. ej. el recordatorio diario).
 6. **Gratis y sin cuenta.** Los datos son del usuario: siempre exportables/importables.
 
 ## Fuera de alcance por ahora (no implementar sin pedirlo)

@@ -20,6 +20,7 @@ import type {
   ReviewAnswer,
 } from '../domain/types';
 import { es } from '../i18n/es';
+import { downloadReminder } from '../reminders/download';
 import { emptyState, loadState, saveState } from '../storage/store';
 import { Completed, Diagnosis, Paused } from './Screens';
 import { DataPanel } from './DataPanel';
@@ -48,7 +49,14 @@ export function App() {
     saveState(next);
     setState(next);
   };
-  const update = (next: JourneyProgress | null) => commit({ version: 1, progress: next });
+  const update = (next: JourneyProgress | null) => commit({ ...state, progress: next });
+  const updateSettings = (patch: Partial<AppState['settings']>) =>
+    commit({ ...state, settings: { ...state.settings, ...patch } });
+
+  const onCreateReminder = (time: string) => {
+    downloadReminder(time);
+    updateSettings({ reminderTime: time, reminderOffered: true });
+  };
 
   const onStart = (j: Journey, anchor: string) => update(startJourney(j, anchor, today));
 
@@ -77,7 +85,17 @@ export function App() {
   } else if (reviewDue(progress, today)) {
     screen = <Review journey={journey} progress={progress} today={today} onAnswer={onReview} />;
   } else {
-    screen = <Today journey={journey} progress={progress} today={today} onLog={onLog} />;
+    screen = (
+      <Today
+        journey={journey}
+        progress={progress}
+        today={today}
+        onLog={onLog}
+        offerReminder={!state.settings.reminderOffered}
+        onCreateReminder={onCreateReminder}
+        onDismissReminder={() => updateSettings({ reminderOffered: true })}
+      />
+    );
   }
 
   return (
@@ -93,6 +111,7 @@ export function App() {
         <DataPanel
           state={state}
           onImport={commit}
+          onCreateReminder={onCreateReminder}
           onReset={() => commit(emptyState())}
           onClose={() => setShowData(false)}
         />

@@ -53,9 +53,18 @@ export interface JourneyProgress {
   lastReviewOn: DateKey | null;
 }
 
+/** Ajustes del usuario, independientes del viaje en curso. */
+export interface Settings {
+  /** Hora (HH:MM) del recordatorio diario añadido al calendario, si lo hay. */
+  reminderTime: string | null;
+  /** Si ya se le ofreció el recordatorio (para no insistir). */
+  reminderOffered: boolean;
+}
+
 export interface AppState {
   version: 1;
   progress: JourneyProgress | null;
+  settings: Settings;
 }
 
 export type DiagnosisReason = 'forgot' | 'hard' | 'unmotivated';

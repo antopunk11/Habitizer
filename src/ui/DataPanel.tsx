@@ -2,15 +2,17 @@ import { useRef, useState } from 'preact/hooks';
 import type { AppState } from '../domain/types';
 import { es } from '../i18n/es';
 import { exportState, parseState } from '../storage/store';
+import { ReminderForm } from './ReminderForm';
 
 interface Props {
   state: AppState;
   onImport: (state: AppState) => void;
+  onCreateReminder: (time: string) => void;
   onReset: () => void;
   onClose: () => void;
 }
 
-export function DataPanel({ state, onImport, onReset, onClose }: Props) {
+export function DataPanel({ state, onImport, onCreateReminder, onReset, onClose }: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState(false);
 
@@ -39,6 +41,16 @@ export function DataPanel({ state, onImport, onReset, onClose }: Props) {
   return (
     <div class="overlay" role="dialog" aria-modal="true" aria-label={es.data.title}>
       <div class="sheet">
+        <h2>{es.reminder.title}</h2>
+        {state.settings.reminderTime && (
+          <p class="muted small">
+            {es.reminder.created(state.settings.reminderTime)} {es.reminder.changeNote}
+          </p>
+        )}
+        <ReminderForm
+          initialTime={state.settings.reminderTime ?? '07:30'}
+          onCreate={onCreateReminder}
+        />
         <h2>{es.data.title}</h2>
         <p class="muted">{es.data.help}</p>
         <div class="stack">

@@ -59,6 +59,19 @@ export const es = {
     dayLabels: ['L', 'M', 'X', 'J', 'V', 'S', 'D'],
   },
 
+  reminder: {
+    title: 'Recordatorio diario',
+    offer: '¿Quieres un recordatorio diario?',
+    help: 'Se añade a tu calendario y suena a la hora que elijas, aunque la app esté cerrada.',
+    timeLabel: 'Hora',
+    add: 'Añadir a mi calendario',
+    later: 'Ahora no',
+    created: (t: string) => `Recordatorio creado a las ${t}.`,
+    changeNote: 'Si cambias la hora, borra antes el evento anterior de tu calendario.',
+    eventTitle: 'Habitizer: tu hábito de hoy',
+    eventDescription: 'Abre Habitizer y haz el paso de hoy.',
+  },
+
   paused: {
     title: 'Viaje en pausa',
     body: 'Tu progreso está guardado. Retómalo cuando quieras.',
@@ -80,6 +93,6 @@ export const es = {
     reset: 'Borrar todo',
     resetConfirm: '¿Seguro? Se borrará todo tu progreso.',
     close: 'Cerrar',
-    open: 'Datos',
+    open: 'Ajustes',
   },
 };

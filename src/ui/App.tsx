@@ -1,0 +1,92 @@
+import { useEffect, useState } from 'preact/hooks';
+import { todayKey } from '../domain/dates';
+import {
+  advanceIfReady,
+  applyDiagnosis,
+  logDay,
+  needsDiagnosis,
+  resume,
+  startJourney,
+} from '../domain/engine';
+import { getJourney } from '../domain/journeys';
+import type {
+  AppState,
+  DiagnosisReason,
+  Journey,
+  JourneyProgress,
+  LogStatus,
+} from '../domain/types';
+import { es } from '../i18n/es';
+import { emptyState, loadState, saveState } from '../storage/store';
+import { Completed, Diagnosis, Paused } from './Screens';
+import { DataPanel } from './DataPanel';
+import { Onboarding } from './Onboarding';
+import { Today } from './Today';
+
+export function App() {
+  const [state, setState] = useState<AppState>(loadState);
+  const [showData, setShowData] = useState(false);
+  const [today, setToday] = useState(todayKey());
+
+  // Si la app queda abierta pasada la medianoche, refresca el día al volver a ella.
+  useEffect(() => {
+    const onVisible = () => document.visibilityState === 'visible' && setToday(todayKey());
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, []);
+
+  const progress = state.progress;
+  const journey = progress ? getJourney(progress.journeyId) : undefined;
+
+  // Guardar en el mismo instante del cambio (no en un efecto): si el usuario cierra
+  // la app justo después de pulsar «Hecho», el registro no se pierde.
+  const commit = (next: AppState) => {
+    saveState(next);
+    setState(next);
+  };
+  const update = (next: JourneyProgress | null) => commit({ version: 1, progress: next });
+
+  const onStart = (j: Journey, anchor: string) => update(startJourney(j, anchor, today));
+
+  const onLog = (status: LogStatus) => {
+    if (!progress || !journey) return;
+    update(advanceIfReady(journey, logDay(progress, today, status), today));
+  };
+
+  const onDiagnosis = (reason: DiagnosisReason) => {
+    if (progress) update(applyDiagnosis(progress, reason, today));
+  };
+
+  let screen;
+  if (!progress || !journey) {
+    screen = <Onboarding onStart={onStart} />;
+  } else if (progress.completed) {
+    screen = <Completed onRestart={() => update(null)} />;
+  } else if (progress.paused) {
+    screen = <Paused onResume={() => update(resume(progress, today))} />;
+  } else if (needsDiagnosis(progress, today)) {
+    screen = <Diagnosis onChoose={onDiagnosis} />;
+  } else {
+    screen = <Today journey={journey} progress={progress} today={today} onLog={onLog} />;
+  }
+
+  return (
+    <main class="app">
+      <header class="topbar">
+        <span class="brand">{es.appName}</span>
+        <button class="link" onClick={() => setShowData(true)}>
+          {es.data.open}
+        </button>
+      </header>
+      {screen}
+      {showData && (
+        <DataPanel
+          state={state}
+          onImport={commit}
+          onReset={() => commit(emptyState())}
+          onClose={() => setShowData(false)}
+        />
+      )}
+    </main>
+  );
+}

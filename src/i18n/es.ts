@@ -1,0 +1,65 @@
+/** Todos los textos de la interfaz, en un solo sitio, para poder traducir más adelante. */
+export const es = {
+  appName: 'Habitizer',
+  tagline: 'Un hábito nuevo cada vez, tan pequeño que no puedas fallar.',
+
+  onboarding: {
+    chooseTitle: '¿Qué quieres mejorar?',
+    anchorTitle: '¿Qué haces cada mañana sin falta?',
+    anchorHelp: 'Tu nuevo hábito irá justo después. Así no dependes de acordarte.',
+    start: 'Empezar',
+    back: 'Atrás',
+    firstWin: 'Hazlo ahora, una vez, para empezar con una victoria.',
+  },
+
+  today: {
+    after: 'Después de',
+    phaseDay: (day: number, phase: number, total: number) =>
+      `Día ${day} · paso ${phase} de ${total}`,
+    why: 'Por qué funciona',
+    done: 'Hecho',
+    minimum: 'Versión mínima',
+    skip: 'Hoy no',
+    minimumLabel: 'Versión mínima:',
+    doneToday: 'Hecho por hoy. Vuelve mañana.',
+    minimumToday: 'Versión mínima cumplida: también cuenta.',
+    skippedToday: 'Sin problema. Mañana retomamos.',
+    unlocked: (habit: string) => `Mañana empieza un paso nuevo: ${habit}`,
+    minimumOnlyNote: 'Estos días basta con la versión mínima.',
+  },
+
+  diagnosis: {
+    title: 'Han pasado unos días. ¿Qué ha ocurrido?',
+    help: 'No hay respuesta mala. Con esto ajustamos el viaje.',
+    forgot: 'No me acordé',
+    forgotHint: 'Probemos otra ancla.',
+    hard: 'Me costó',
+    hardHint: 'Lo dejamos en la versión mínima.',
+    unmotivated: 'No me apetece',
+    unmotivatedHint: 'Pausamos el viaje, sin penalización.',
+  },
+
+  paused: {
+    title: 'Viaje en pausa',
+    body: 'Tu progreso está guardado. Retómalo cuando quieras.',
+    resume: 'Retomar',
+  },
+
+  completed: {
+    title: 'Viaje completado',
+    body: 'Ya tienes la cadena entera. Si quieres, sigue haciéndola cada mañana: ya es tuya.',
+    restart: 'Empezar de nuevo',
+  },
+
+  data: {
+    title: 'Tus datos',
+    help: 'Todo se guarda solo en este dispositivo. Exporta una copia cuando quieras.',
+    export: 'Exportar',
+    import: 'Importar',
+    importError: 'No he podido leer ese archivo.',
+    reset: 'Borrar todo',
+    resetConfirm: '¿Seguro? Se borrará todo tu progreso.',
+    close: 'Cerrar',
+    open: 'Datos',
+  },
+};

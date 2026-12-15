@@ -1,0 +1,43 @@
+import type { AppState } from '../domain/types';
+
+const KEY = 'habitizer:state';
+
+export const emptyState = (): AppState => ({ version: 1, progress: null });
+
+/**
+ * Persistencia local (localStorage) detrás de esta interfaz.
+ * Si más adelante hace falta IndexedDB o sincronización, solo cambia este archivo.
+ */
+export function loadState(): AppState {
+  try {
+    const raw = localStorage.getItem(KEY);
+    return raw ? parseState(raw) : emptyState();
+  } catch {
+    return emptyState();
+  }
+}
+
+export function saveState(state: AppState): void {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  } catch {
+    // Almacenamiento lleno o bloqueado: la app sigue funcionando en memoria.
+  }
+}
+
+export function exportState(state: AppState): string {
+  return JSON.stringify(state, null, 2);
+}
+
+/** Valida lo mínimo imprescindible; lanza si el archivo no es de Habitizer. */
+export function parseState(raw: string): AppState {
+  const data = JSON.parse(raw) as Partial<AppState> | null;
+  if (!data || data.version !== 1 || !('progress' in data)) {
+    throw new Error('Archivo no válido');
+  }
+  const p = data.progress;
+  if (p !== null && (typeof p?.journeyId !== 'string' || typeof p.logs !== 'object')) {
+    throw new Error('Archivo no válido');
+  }
+  return data as AppState;
+}

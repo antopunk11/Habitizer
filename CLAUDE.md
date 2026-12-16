@@ -3,6 +3,8 @@
 PWA de hábitos guiados: microhábitos progresivos (habit stacking) agrupados en "viajes".
 Gratis, sin cuentas, datos solo en el dispositivo. Idioma: castellano.
 
+Plan vigente: [`docs/fase-2.md`](./docs/fase-2.md). Léelo antes de proponer trabajo nuevo.
+
 ## Comandos
 
 - `npm run dev` — servidor de desarrollo

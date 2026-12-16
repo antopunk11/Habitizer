@@ -22,7 +22,7 @@ Esqueleto inicial (v0.1):
 - Vista de progreso: tu cadena, un calendario de las últimas 4 semanas y los días cumplidos esta semana y en total. Sin rachas de días consecutivos.
 - Pantallas: onboarding, «Hoy», diagnóstico, revisión semanal, pausa, viaje completado, ajustes (recordatorio, exportar/importar/borrar datos).
 
-Pendiente: más viajes.
+Siguiente fase: ver [`docs/fase-2.md`](./docs/fase-2.md).
 
 ## Desarrollo
 
